@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L!S!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ロック画面（起動時に表示） -->
+    <div id="lock-screen" class="container">
+        <h1>ロック解除</h1>
+        <p style="font-size: 12px; color: #666; margin-bottom: 15px;" id="lock-message">4桁の暗証番号を入力してください。</p>
+        <div class="form-group">
+            <input type="password" id="pin-input" maxlength="4" placeholder="例: 1234" onkeydown="if(event.key ==='Enter')checkPin();" style="text-align: center; font-size: 18px; letter-spacing: 5px;">
+        </div>
+        <button onclick="checkPin()">ロック解除</button>
+    </div>
+
+    <!-- メインアプリ画面（最初は非表示） -->
+    <div class="container" id="main-app" style="display: none;">
+        <h1>LS!</h1>
+        <p>Let's! Study!<br>さぁ！勉強を始めよう！</p>
+
+        <!-- タブメニュー -->
+        <div class="menu-tabs">
+            <button class="tab-btn active" onclick="switchTab('play')">解く</button>
+            <button class="tab-btn" onclick="switchTab('add')">追加</button>
+            <button class="tab-btn" onclick="switchTab('list')">一覧</button>
+            <button class="tab-btn" onclick="switchTab('settings')">設定</button>
+        </div>
+
+        <!-- 1. 解く画面 -->
+        <div id="section-play" class="app-section active">
+            <h2>クイズを解く</h2>
+            <div class="form-group">
+                <label>モード選択</label>
+                <select id="play-mode" onchange="togglePlayMode()">
+                    <option value="subject">教科別で解く</option>
+                    <option value="mixed">全教科ごちゃまぜ（重複なし）</option>
+                </select>
+            </div>
+
+            <div id="play-subject-area" class="form-group">
+                <label>教科を選択</label>
+                <select id="play-subject-select">
+                    <option value="数学">数学</option>
+                    <option value="英語">英語</option>
+                    <option value="国語">国語</option>
+                    <option value="理科">理科</option>
+                    <option value="社会">社会</option>
+                    <option value="プログラミング">プログラミング</option>
+                </select>
+                <button onclick="startSubjectQuiz()">スタート</button>
+            </div>
+
+            <div id="play-mixed-area" class="form-group" style="display: none;">
+                <p style="font-size: 12px; color: #666;">全教科の問題をランダムに出題！一度解いた問題は終わりまで出ません。</p>
+                <button onclick="startMixedQuiz()">ごちゃまぜでスタート</button>
+            </div>
+
+            <!-- クイズ出題・解答エリア -->
+            <div id="quiz-game-area" style="display: none; margin-top: 10px;">
+                <div id="quiz-progress" style="font-size: 11px; color: #777; margin-bottom: 5px;"></div>
+                <div class="sub-card" id="quiz-question-box" style="font-weight: bold; text-align: left; margin-bottom: 10px;"></div>
+                
+                <!-- ▼ 自分の答えを入力する欄と解答ボタンを追加 ▼ -->
+                <div class="form-group">
+                    <input type="text" id="quiz-answer-input" placeholder="ここに答えを入力..." style="width: 100%; box-sizing: border-box;">
+                </div>
+                <button id="submit-answer-btn" onclick="handleQuizAction()" style="width: 100%;">解答する（Enter）</button>
+                <!-- ▲ここまで追加 ▲ -->
+
+                <!-- 答えと正誤の表示エリア -->
+                <div class="sub-card" id="quiz-answer-box" style="color: #2563eb; text-align: left; display: none; margin-top: 10px;"></div>
+                <div id="quiz-feedback" style="font-weight: bold; margin-top: 5px;"></div>
+            </div>
+        </div>
+
+        <!-- 2. 追加画面 -->
+        <div id="section-add" class="app-section">
+            <h2>問題の追加</h2>
+            <div class="form-group">
+                <label>教科</label>
+                <select id="subject-select">
+                    <option value="数学">数学</option>
+                    <option value="英語">英語</option>
+                    <option value="国語">国語</option>
+                    <option value="理科">理科</option>
+                    <option value="社会">社会</option>
+                    <option value="プログラミング">プログラミング</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>問題文</label>
+                <input type="text" id="add-question" placeholder="例: 1 + 1 は？">
+            </div>
+            <div class="form-group">
+                <label>答え</label>
+                <input type="text" id="add-answer" placeholder="例: 2">
+            </div>
+            <button onclick="addQuiz()">問題を追加</button>
+        </div>
+
+        <!-- 3. 一覧画面 -->
+        <div id="section-list" class="app-section">
+            <h2>問題一覧</h2>
+            <div class="form-group">
+                <label>表示方法</label>
+                <select id="list-mode" onchange="renderQuestionList()">
+                    <option value="chronological">全教科（追加順）</option>
+                    <option value="subject">教科別で見る</option>
+                </select>
+            </div>
+            <div id="list-subject-area" class="form-group" style="display: none;">
+                <select id="list-target-subject" onchange="renderQuestionList()">
+                    <option value="数学">数学</option>
+                    <option value="英語">英語</option>
+                    <option value="国語">国語</option>
+                    <option value="理科">理科</option>
+                    <option value="社会">社会</option>
+                    <option value="プログラミング">プログラミング</option>
+                </select>
+            </div>
+            <ul id="all-questions-list" class="question-list"></ul>
+        </div>
+
+        <!-- 4. 設定画面 -->
+        <div id="section-settings" class="app-section">
+            <h2>設定</h2>
+            <div class="form-group" style="margin-bottom: 15px;">
+                <label>4桁の暗証番号を変更</label>
+                <input type="password" id="new-pin" maxlength="4" placeholder="新しい4桁の番号" style="text-align: center; letter-spacing: 3px;">
+                <button onclick="changePin()" style="background-color: #2563eb; margin-top: 5px;">暗証番号を更新</button>
+            </div>
+            <p style="font-size: 12px; color: #666; text-align: left;">保存されているすべてのデータを削除します。</p>
+            <button style="background-color: #dc2626;" onclick="clearAllData()">全データをリセット</button>
+        </div>
+    </div>
+
+    <script>
+        const SUBJECTS = ['数学', '英語', '国語', '理科', '社会', 'プログラミング'];
+        let currentQuizList = [];
+        let currentIndex = 0;
+        let isAnswerState = false; // false: 解答待ち, true: 答え表示中（次へ進む待機中）
+
+        // 起動時にパスワードが未設定なら「0000」をセット
+        window.onload = function() {
+            if (!localStorage.getItem('app_pin')) {
+                localStorage.setItem('app_pin', '0000');
+                document.getElementById('lock-message').textContent = "初期パスワードは「0000」です。";
+            }
+        };
+
+        // パスワード認証チェック
+        function checkPin() {
+            const inputPin = document.getElementById('pin-input').value;
+            const savedPin = localStorage.getItem('app_pin') || '0000';
+
+            if (inputPin === savedPin) {
+                document.getElementById('lock-screen').style.display = 'none';
+                document.getElementById('main-app').style.display = 'block';
+            } else {
+                alert("暗証番号が違います！");
+                document.getElementById('pin-input').value = '';
+            }
+        }
+
+        // パスワード変更
+        function changePin() {
+            const newPin = document.getElementById('new-pin').value;
+            if (newPin.length !== 4 || isNaN(newPin)) {
+                alert("4桁の半角数字で入力してください！");
+                return;
+            }
+            localStorage.setItem('app_pin', newPin);
+            alert("暗証番号を変更しました！");
+            document.getElementById('new-pin').value = '';
+        }
+
+        // タブ切り替え
+        function switchTab(tabName) {
+            document.querySelectorAll('.app-section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(`section-${tabName}`).classList.add('active');
+            event.target.classList.add('active');
+
+            if (tabName === 'list') {
+                renderQuestionList();
+            }
+        }
+
+        // 問題追加
+        function addQuiz() {
+            const subject = document.getElementById('subject-select').value;
+            const question = document.getElementById('add-question').value.trim();
+            const answer = document.getElementById('add-answer').value.trim();
+
+            if (!question || !answer) {
+                alert("問題文と答えを入力してください！");
+                return;
+            }
+
+            const storageKey = `quizzes_${subject}`;
+            const questions = JSON.parse(localStorage.getItem(storageKey)) || [];
+
+            questions.push({
+                question,
+                answer,
+                createdAt: Date.now()
+            });
+
+            localStorage.setItem(storageKey, JSON.stringify(questions));
+
+            alert("問題を追加しました！");
+            document.getElementById('add-question').value = '';
+            document.getElementById('add-answer').value = '';
+        }
+
+        // 一覧表示
+        function renderQuestionList() {
+            const mode = document.getElementById('list-mode').value;
+            const listContainer = document.getElementById('all-questions-list');
+            const subArea = document.getElementById('list-subject-area');
+            listContainer.innerHTML = '';
+
+            let allQuestions = [];
+
+            if (mode === 'chronological') {
+                subArea.style.display = 'none';
+                SUBJECTS.forEach(sub => {
+                    const qs = JSON.parse(localStorage.getItem(`quizzes_${sub}`)) || [];
+                    qs.forEach(q => allQuestions.push({ ...q, subject: sub }));
+                });
+                allQuestions.sort((a, b) => a.createdAt - b.createdAt);
+            } else {
+                subArea.style.display = 'block';
+                const sub = document.getElementById('list-target-subject').value;
+                const qs = JSON.parse(localStorage.getItem(`quizzes_${sub}`)) || [];
+                allQuestions = qs.map(q => ({ ...q, subject: sub }));
+            }
+
+            if (allQuestions.length === 0) {
+                listContainer.innerHTML = "<li style='color:#777; text-align:center;'>登録された問題はありません。</li>";
+                return;
+            }
+
+            allQuestions.forEach((q, idx) => {
+                const li = document.createElement('li');
+                li.innerHTML = `<strong>${idx + 1}. [${q.subject}]</strong> ${q.question}<br><span style="color: #666; font-size: 11px;">答え: ${q.answer}</span>`;
+                listContainer.appendChild(li);
+            });
+        }
+
+        // 解くモード切り替え
+        function togglePlayMode() {
+            const mode = document.getElementById('play-mode').value;
+            if (mode === 'subject') {
+                document.getElementById('play-subject-area').style.display = 'block';
+                document.getElementById('play-mixed-area').style.display = 'none';
+            } else {
+                document.getElementById('play-subject-area').style.display = 'none';
+                document.getElementById('play-mixed-area').style.display = 'block';
+            }
+            document.getElementById('quiz-game-area').style.display = 'none';
+        }
+
+        // 全教科ごちゃまぜスタート
+        function startMixedQuiz() {
+            let all = [];
+            SUBJECTS.forEach(sub => {
+                const qs = JSON.parse(localStorage.getItem(`quizzes_${sub}`)) || [];
+                qs.forEach(q => all.push({ ...q, subject: sub }));
+            });
+
+            if (all.length === 0) {
+                alert("登録されている問題がありません！");
+                return;
+            }
+
+            for (let i = all.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [all[i], all[j]] = [all[j], all[i]];
+            }
+
+            currentQuizList = all;
+            currentIndex = 0;
+
+            document.getElementById('play-mixed-area').style.display = 'none';
+            document.getElementById('quiz-game-area').style.display = 'block';
+            showCurrentQuiz();
+        }
+
+        // 教科別スタート
+        function startSubjectQuiz() {
+            const sub = document.getElementById('play-subject-select').value;
+            const qs = JSON.parse(localStorage.getItem(`quizzes_${sub}`)) || [];
+
+            if (qs.length === 0) {
+                alert(`${sub} の問題が登録されていません！`);
+                return;
+            }
+
+            currentQuizList = qs.map(q => ({ ...q, subject: sub }));
+            currentIndex = 0;
+
+            document.getElementById('play-subject-area').style.display = 'none';
+            document.getElementById('quiz-game-area').style.display = 'block';
+            showCurrentQuiz();
+        }
+
+        // 問題の表示（初期状態：答えは隠す）
+        function showCurrentQuiz() {
+            const q = currentQuizList[currentIndex];
+            document.getElementById('quiz-progress').textContent = `問題 ${currentIndex + 1} / ${currentQuizList.length}`;
+            document.getElementById('quiz-question-box').innerHTML = `[${q.subject}]<br>${q.question}`;
+            
+            const answerInput = document.getElementById('quiz-answer-input');
+            const answerBox = document.getElementById('quiz-answer-box');
+            const feedback = document.getElementById('quiz-feedback');
+            const submitBtn = document.getElementById('submit-answer-btn');
+
+            answerInput.value = '';
+            answerInput.disabled = false;
+            answerBox.style.display = 'none'; // 答えを非表示にする
+            feedback.textContent = '';
+            submitBtn.textContent = "解答する（Enter）";
+
+            isAnswerState = false;
+            answerInput.focus(); // 入力欄に自動フォーカス
+        }
+
+        // 1回目のEnterで答え合わせ、2回目のEnterで次の問題へ進む処理
+        function handleQuizAction() {
+            const q = currentQuizList[currentIndex];
+            const answerInput = document.getElementById('quiz-answer-input');
+            const answerBox = document.getElementById('quiz-answer-box');
+            const feedback = document.getElementById('quiz-feedback');
+            const submitBtn = document.getElementById('submit-answer-btn');
+
+            if (!isAnswerState) {
+                // 【ステップ1】まだ答えが出ていない場合 ➔ 答え合わせをする
+                const userAnswer = answerInput.value.trim();
+                if (!userAnswer) {
+                    feedback.style.color = "red";
+                    feedback.textContent = "答えを入力してください。";
+                    return;
+                }
+
+                answerInput.disabled = true;
+
+                if (userAnswer === q.answer) {
+                    feedback.style.color = "green";
+                    feedback.textContent = "〇 正解です！";
+                } else {
+                    feedback.style.color = "red";
+                    feedback.textContent = `✕ 残念！ 答えは "${q.answer}" です。`;
+                }
+
+                // ここで初めて答えを表示する
+                answerBox.innerHTML = `答え: ${q.answer}`;
+                answerBox.style.display = 'block';
+
+                isAnswerState = true;
+
+                if (currentIndex < currentQuizList.length - 1) {
+                    submitBtn.textContent = "次の問題へ";
+                } else {
+                    submitBtn.textContent = "クイズを終了";
+                }
+
+            } else {
+                // 【ステップ2】すでに答えが出ている場合 ➔ 次の問題へ進む
+                currentIndex++;
+                if (currentIndex < currentQuizList.length) {
+                    showCurrentQuiz();
+                } else {
+                    alert("お疲れさまでした！すべての問題が解き終わりました！");
+                    document.getElementById('quiz-game-area').style.display = 'none';
+                    togglePlayMode();
+                }
+            }
+        }
+
+        // 入力欄でEnterキーが押されたときのイベント設定
+        document.getElementById('quiz-answer-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                handleQuizAction();
+            }
+        });
+
+        // データ全削除
+        function clearAllData() {
+            if (confirm("本当に全データをリセットしますか？")) {
+                localStorage.clear();
+                alert("リセットしました。");
+                location.reload();
+            }
+        }
+    </script>
+</body>
+</html>

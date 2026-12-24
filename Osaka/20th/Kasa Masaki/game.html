@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2Dエイム道場</title>
+  <link rel="stylesheet" href="game.css">
+</head>
+
+<body>
+
+  <h1>2D AIM 道場</h1>
+  <p class="subtitle">AIM TRAINING</p>
+
+  <!-- ゲーム画面全体 -->
+  <div class="game-layout">
+
+    <!-- 左側：的を撃つエリア -->
+    <div class="game-main">
+
+      <div id="game">
+        <div id="aim"></div>
+        <button id="target" aria-label="的"></button>
+      </div>
+
+    </div>
+
+    <!-- 右側：情報パネル -->
+    <div class="game-side">
+
+      <div class="info-card">
+        <p class="info-title">TIME</p>
+        <div id="timer">01:00</div>
+      </div>
+
+      <div class="info-card">
+        <p class="info-title">SCORE</p>
+        <div id="score">スコア：0</div>
+      </div>
+
+      <div class="info-card">
+        <p class="info-title">ACCURACY</p>
+        <p id="accuracy">命中率：0%</p>
+      </div>
+
+      <button id="startButton">START</button>
+
+    </div>
+
+  </div>
+
+  <!-- 結果画面 -->
+  <div id="resultScreen" style="display: none;">
+
+    <h1>GAME RESULT</h1>
+
+    <p id="finalScore">スコア：0</p>
+    <p id="finalAccuracy">命中率：0%</p>
+    <p id="finalHits">命中数：0</p>
+    <p id="finalShots">クリック回数：0</p>
+
+    <button onclick="location.href='settings.html'">
+      もう一度プレイ
+    </button>
+
+    <button onclick="location.href='index.html'">
+      メニューに戻る
+    </button>
+
+  </div>
+
+  <script src="game.js"></script>
+
+</body>
+</html>

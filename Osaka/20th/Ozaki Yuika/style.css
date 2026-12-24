@@ -1,0 +1,335 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #F3E3E8;
+    color: #59434B;
+    font-family: "Yu Gothic", "Meiryo" , sans-serif;
+}
+
+.profile_top {
+    background-color: #E8CDB3;
+    padding: 30px;
+    margin: 20px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.profile_top h1 {
+    color: #594333;
+    font-size: 30px;
+}
+
+.profile_top p {
+    color: #594333;
+}
+
+.cat_list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+    padding: 30px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.cat {
+    display: block;
+    background-color: #FFFFFF;
+    border: 2px solid #E8CDB3;
+    border-radius: 18px;
+    padding: 12px;
+    margin-bottom: 30px;
+
+    text-decoration: none;
+    text-align: center;
+    color: #594333;
+
+    box-shadow: 0 4px 10px #59433325;
+    transition: 0.3s;
+}
+
+.cat img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.cat h2 {
+    color: #594333;
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.cat p {
+    color: #80654F;
+     font-family: "Yu Gothic", sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.cat:hover {
+    transform: translateY(-5px);
+}
+
+body {
+    background-color: #F3E3E8;
+    color: #59434B;
+}
+
+.photo-gallery {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 15px;
+    max-width: 850px;
+    margin: 20px auto;
+    align-items: center;
+}
+
+.photo-main {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.photo-sub-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.photo-sub {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.profile {
+    background-color: #F8EDF0;
+    margin: 20px;
+    padding: 25px;
+    border-radius: 20px;
+    color: #594333;
+}
+
+/* 猫の名前 */
+.profile h1 {
+    color: #594333;
+    font-size: 30px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* =========================
+   写真の配置
+========================= */
+
+.photo-gallery {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    width: 90%;
+    max-width: 850px;
+    margin: 20px auto;
+    align-items: center;
+}
+
+/* 左側のメイン写真 */
+.photo-main {
+    display: block;
+    width: 65%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* 右側の写真2枚 */
+.photo-sub-list {
+    width: 35%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* 右側の小さな写真 */
+.photo-sub {
+    display: block;
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+
+
+/* =========================
+   性格・特徴
+========================= */
+
+.profile h2 {
+    color: #594333;
+    background-color: #E8CDB3;
+    padding: 12px;
+    border-radius: 10px;
+    margin-top: 30px;
+}
+
+.profile p {
+    color: #80654F;
+    line-height: 2;
+    padding: 10px;
+}
+
+/* =========================
+   猫一覧に戻るボタン
+========================= */
+
+.back_button {
+    display: inline-block;
+    background-color: #E8CDB3;
+    color: #594333;
+    padding: 12px 25px;
+    border-radius: 12px;
+    text-decoration: none;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+.back_button:hover {
+    background-color: #D9B99B;
+    transform: translateY(-3px);
+}
+
+/* リンクの紫色を変更 */
+.cat {
+    color: #594333;
+    text-decoration: none;
+}
+
+/* リンクをクリックした後も茶色にする */
+.cat:visited {
+    color: #594333;
+}
+
+.cat h2 {
+    color: #594333;
+    font-size: 23px;
+    margin-top: 0;
+    margin-bottom: 3px;
+}
+
+.cat p {
+    color: #80654F;
+    font-family: "Yu Gothic", sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 3px;
+    margin-bottom: 10px;
+}
+
+header {
+    background-color: #E8CDB3;
+    padding: 25px;
+    margin: 20px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+/* ねこちゃん図鑑のタイトル */
+header h2 {
+    color: #594333;
+    font-size: 32px;
+    margin: 5px;
+    letter-spacing: 3px;
+}
+
+/* タイトルの下の一言 */
+header p {
+    color: #80654F;
+    font-size: 17px;
+    font-weight: bold;
+    margin: 12px 0 5px;
+}
+
+/* 猫一覧のタイトル部分 */
+.profile_top {
+    background-color: #FFFFFF;
+    padding: 20px;
+    margin: 20px;
+    border-radius: 18px;
+    text-align: center;
+    border: 2px solid #E8CDB3;
+}
+
+/* ねこちゃん一覧 */
+.profile_top h1 {
+    color: #594333;
+    font-size: 27px;
+    margin: 5px;
+}
+
+/* 気になる猫ちゃんをクリックしてね */
+.profile_top p {
+    color: #80654F;
+    font-size: 17px;
+    font-weight: bold;
+    margin: 12px 0 5px;
+}
+
+/* 三毛猫とラグドールの写真 */
+.small-cat {
+    width: 640px;
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+/* 猫の名前をボタン風にする */
+.cat h2 {
+    display: inline-block;
+    background-color: #F5E5D3;
+    color: #594333;
+    padding: 12px 25px;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+/* マウスを乗せたとき */
+.cat:hover h2 {
+    background-color: #E8CDB3;
+    color: #594333;
+    transform: scale(1.08);
+}
+
+/* クリックできることを表す */
+.cat {
+    cursor: pointer;
+}
+
+/* 猫の名前のボタン */
+.cat h2 {
+    display: inline-block;
+    background-color: #F5E5D3;
+    color: #594333;
+    padding: 12px 25px;
+    border: 2px solid #C49A78;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+/* マウスを乗せたとき */
+.cat:hover h2 {
+    background-color: #E8CDB3;
+    border-color: #80654F;
+    transform: scale(1.08);
+}
+
+
+
+
+
+
+
+

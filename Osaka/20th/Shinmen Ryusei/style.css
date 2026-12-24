@@ -1,0 +1,95 @@
+body {
+  background-color: 	#FF9A91;
+  text-align: center;
+}
+
+h1 {
+  color:#f6efe4;
+}
+
+button {
+  background-color: #cf5f3c;
+  color: white;
+  padding: 15px 30px;
+  border: none;
+  border-radius: 15px;
+  font-size: 20px;
+  cursor:pointer;
+}
+
+#result {
+    font-size: 40px;
+    font-weight: bold;
+}
+
+.spin{
+    animation: rotate 0.5s linear infinite;
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(369deg);
+  }
+}
+
+#button-area {
+  text-align: center;
+  width: 100%;
+}
+
+#button-area button {
+  display: inline-block;
+}
+
+.roulette-area{
+  display: flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content: center;
+  width: 100%;
+  margin: 20px auto;
+}
+
+#first-pointer, #second-pointer {
+  font-size: 50px;
+  color: #d9817a;
+  height: 50px;
+  z-index: 2;
+  line-height: 45px;
+  position:relative;
+  margin-bottom: -30px;
+}
+
+#first-wheel, #second-wheel {
+  margin: 0 auto;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 5px solid #9a2418;
+  position: relative;
+
+background : conic-gradient(
+  #ff7070 0deg 72deg,
+  #ffbd45 72deg 144deg,
+  #35bdb0 144deg 216deg,
+  #6475ff 216deg 288deg,
+  #7bd18a 288deg 360deg
+);
+transition: transform 2s cubic-bezier(0.15,0.5,0.15,1);
+}
+
+.wheel-label{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-size: 30px;
+  font-weight: bold;
+  color: white;
+  width: 50px;
+  text-align: center;
+  text-shadow: 1px 1px 3px black;
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="stylesheet"href="style.css">
+  <title>戦闘開始！</title>
+</head>
+<body>
+ <div id="battlefield">
+<div class="enemy-side">
+  <h1>enemy</h1>
+<div class="status-enemy">
+  <p id="hp-enemy">体力:40</p>
+</div>
+  <div id="cpu-field" class="zone"></div>
+</div>
+<div class="player-side">
+  <h1>player</h1>
+  <div class="status-player">
+<p id="hp-player">体力:40</p>
+</div>
+  <h2>手持ち</h2>
+  <div id="player-hand"></div>
+  <button id="skip-turn-btn"onclick="skipPlayerTurn()"hidden>ターンをスキップ</button>
+</div>
+
+<div id="defense-area"hidden>
+      <p>敵の攻撃！防具を選択してください</p>
+    <div id="defense-hand"></div>
+    </div>
+    <div id="game-message"class="game-message"hidden></div>
+<div class="battle-log">
+    <p id="log-text">ここに戦闘の記録（ログ）が表示されます</p> 
+</div>
+</div>
+
+  
+<script src="script.js"></script>
+</body>
+</html>

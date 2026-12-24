@@ -1,0 +1,332 @@
+html {
+    scroll-behavior: smooth;
+    /* 固定ヘッダーに見出しが隠れないように調整 */
+    scroll-padding-top: 80px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* レトロなスクロールバー */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: #edefcd;
+}
+::-webkit-scrollbar-thumb {
+    background: #125655;
+    border-radius: 5px;
+}
+
+body {
+    font-family: "Kiwi Maru", serif;
+    color: #3a3a3a;
+    letter-spacing: 0.06em;
+    background-color: #fdfdf9;
+    background-image: 
+        linear-gradient(rgba(18, 86, 85, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(18, 86, 85, 0.04) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+/* 画像を確実に中央揃えにする共通設定 */
+img {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ヘッダー：画面上部に固定 */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: #125655;
+    width: 100%;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 4px solid #edefcd;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+header h2 {
+    color: #edefcd;
+    font-size: 20px;
+    letter-spacing: 0.1em;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: #edefcd;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* 各セクションの共通設定 */
+section {
+    padding: 70px 20px;
+    text-align: center;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* 見出しのデザイン */
+section h2 {
+    margin-bottom: 35px;
+    color: #125655;
+    font-size: 24px;
+    letter-spacing: 0.1em;
+    display: inline-block;
+    padding: 8px 25px;
+    background-color: #FFFFFF;
+    border: 2px solid #125655;
+    border-radius: 8px;
+    box-shadow: 3px 3px 0px #541313;
+}
+
+/* 1. トップセクション */
+section.favorite_top {
+    background-color: #edefcd;
+    max-width: 100%;
+    padding: 50px 20px;
+}
+
+.favorite_top h2 {
+    display: none;
+}
+
+.favorite_top img {
+    width: 100%;
+    max-width: 900px;
+    border-radius: 10px;
+    border: 8px solid #FFFFFF;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.favorite_top p {
+    margin-top: 20px;
+    background-color: #541313;
+    color: #edefcd;
+    display: inline-block;
+    padding: 10px 25px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* 2. おしらせ（中央揃えを確実に維持） */
+section.favorite_about {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.favorite_about_content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    width: 100%;
+}
+
+.favorite_about_content img {
+    width: 100%;
+    max-width: 750px;
+    border-radius: 8px;
+    border: 6px solid #FFFFFF;
+    margin: 0 auto;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.favorite_about_content p {
+    width: 100%;
+    max-width: 750px;
+    margin: 0 auto;
+    background-color: #edefcd;
+    border: 2px dashed #541313;
+    border-radius: 8px;
+    padding: 25px;
+    line-height: 1.8;
+    font-size: 15px;
+    text-align: left;
+}
+
+/* 3. こだわり */
+section.favorite_point {
+    background-color: #125655;
+    max-width: 100%;
+}
+
+.favorite_point h2 {
+    background-color: #edefcd;
+    color: #125655;
+    border-color: #edefcd;
+    box-shadow: 3px 3px 0px #541313;
+}
+
+.favorite_point img {
+    width: 100%;
+    max-width: 750px;
+    border-radius: 8px;
+    border: 6px solid #edefcd;
+    margin: 0 auto 20px auto;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.favorite_point p {
+    max-width: 750px;
+    margin: 0 auto;
+    background-color: #FFFFFF;
+    padding: 25px;
+    line-height: 1.8;
+    font-size: 15px;
+    text-align: left;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* 4. おしながき */
+.favorite_place img {
+    width: 100%;
+    max-width: 750px;
+    border-radius: 8px;
+    border: 8px solid #541313;
+    margin: 0 auto;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* 5. 店舗案内（テーブル） */
+section.profile_video {
+    background-color: #edefcd;
+    max-width: 100%;
+}
+
+.profile_video h2 {
+    color: #541313;
+    border-color: #541313;
+    background-color: #FFFFFF;
+    box-shadow: 3px 3px 0px #125655;
+}
+
+.overview {
+    margin: 0 auto;
+    border-collapse: collapse;
+    text-align: left;
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    border: 2px solid #541313;
+    width: 100%;
+    max-width: 750px;
+    box-shadow: 4px 4px 0px #541313;
+}
+
+.overview th,
+.overview td {
+    padding: 15px 20px;
+    border-bottom: 1px dashed rgba(84, 19, 19, 0.3);
+    font-size: 15px;
+}
+
+.overview th {
+    width: 35%;
+    color: #541313;
+    background-color: rgba(237, 239, 205, 0.5);
+    font-weight: bold;
+}
+
+/* フッター */
+footer {
+    background-color: #125655;
+    color: #edefcd;
+    text-align: center;
+    padding: 25px;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+}
+
+/* スマホ対応（768px以下） */
+@media (max-width: 768px) {
+    html {
+        /* スマホ時はヘッダーが2段になるため、スクロール位置をさらに下へ調整 */
+        scroll-padding-top: 120px;
+    }
+
+    header {
+        flex-direction: column;
+        padding: 15px 20px;
+        gap: 12px;
+    }
+
+    header h2 {
+        font-size: 18px;
+    }
+
+    nav ul {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    section {
+        padding: 50px 15px;
+    }
+
+    section h2 {
+        font-size: 20px;
+        padding: 6px 20px;
+        margin-bottom: 25px;
+    }
+
+    .favorite_top {
+        padding: 35px 15px;
+    }
+
+    .favorite_top img {
+        border-width: 5px;
+    }
+
+    .favorite_top p {
+        font-size: 14px;
+        padding: 8px 20px;
+    }
+
+    .favorite_about_content p,
+    .favorite_point p {
+        padding: 20px;
+        font-size: 14px;
+    }
+
+    .favorite_place img {
+        border-width: 5px;
+    }
+
+    /* 店舗案内のテーブルをスマホでも見やすく調整 */
+    .overview th,
+    .overview td {
+        padding: 12px 15px;
+        font-size: 14px;
+    }
+
+    .overview th {
+        width: 38%;
+    }
+}

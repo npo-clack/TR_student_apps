@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ルーーレット</title>
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>ルーーレット</h1>
+    <div id="button-area">
+    <button id="first">一回目の抽選</button>
+    <button id="second" style="display: none;">二回目の抽選</button>
+ <!-- 一回目のルーレット -->
+<div id="first-roulette" class="roulette-area">
+  <div id="first-pointer">▼</div>
+  <div id="first-wheel"></div>
+</div>
+
+<!-- 二回目のルーレット -->
+<div id="second-roulette" class="roulette-area" style="display: none;">
+  <div id="second-pointer">▼</div>
+  <div id="second-wheel"></div>
+</div>
+    <p id="result">???</p>
+    <p id ="count">0回</p>
+    <h2>抽選履歴</h2>
+    <ul id="history"></ul>
+  <script src="script.js"></script>
+</body>
+</html>

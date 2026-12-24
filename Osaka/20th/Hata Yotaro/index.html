@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>スロットゲーム</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="slotContainer" class="slot-container">
+    <h1>スロット</h1>
+
+    <div class="coin-panel">
+      <div>コイン: <span id="coinCount">100</span> / 999枚</div>
+      <div class="bet-controls">
+        BET: <span id="betCount">1</span> 枚
+        <button id="betUpBtn" class="mini-btn">＋1</button>
+        <button id="betDownBtn" class="mini-btn">－1</button>
+        <button id="betUp10Btn" class="mini-btn">＋10</button>
+        <button id="betDown10Btn" class="mini-btn">－10</button>
+        <button id="betMaxBtn" class="mini-btn max-btn">MAX</button>
+        <button id="betMinBtn" class="mini-btn">リセット</button>
+      </div>
+    </div>
+
+    <div class="machine-body">
+      <div id="reels" class="reels"></div>
+      <button id="startBtn">スタート</button>
+    </div>
+
+    <div id="stopButtons" class="stop-buttons"></div>
+
+    <p id="resultMsg"></p>
+
+    <div id="payoutTable" class="payout-table"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,404 @@
+/* body {
+  background-color: #B2FF68;
+}
+
+.player-side {
+text-align: left;
+font-size: 20px;
+gap:20px;
+}
+
+.hp-enemy {
+  display:flex;
+  gap:20px;
+  justify-content:right; 
+  font-size:30px;
+}
+
+.hp-player {
+  display:flex;
+  gap:20px;
+  justify-content: left;
+  font-size:30px;
+}
+
+.enemy-side {
+  text-align: right;
+  font-size: 20px;
+} */
+
+/* body {
+  background-color: #1a252f;
+  color: white;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  text-align: center;
+  margin: 0;
+  padding: 20px;
+  user-select: none;
+}
+
+h1, h2 {
+  margin: 10px 0;
+  text-transform: uppercase;
+  font-size: 20px;
+}
+
+#battlefield {
+  max-width: 600px;
+  margin: 0 auto;
+  background: #2c3e50;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+/* 各サイドの設定 */
+/* .enemy-side, .player-side {
+  background: rgba(0, 0, 0, 0.2);
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.status-enemy, .status-player {
+  font-size: 24px;
+  font-weight: bold;
+  color: #ff4d4d;
+  margin: 5px 0;
+}
+
+/* カードを出す・並べる場所 */
+/* .zone {
+  min-height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 10px 0;
+}
+
+#player-hand {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-height: 120px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+}
+
+/* バトルログ */
+/* .battle-log {
+  background: #111;
+  padding: 10px;
+  border-radius: 6px;
+  margin: 15px 0;
+  height: 80px;
+  overflow-y: auto;
+  text-align: left;
+  font-size: 14px;
+  color: #2ecc71;
+  border: 1px solid #444;
+} */
+
+/* ボタン */
+/* #attack-btn {
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  background: #e67e22;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 4px #d35400;
+}
+
+#attack-btn:hover { background: #f39c12; }
+#attack-btn:disabled { background: #7f8c8d; box-shadow: none; cursor: not-allowed; } */
+
+/* カード単体のデザイン */
+/* .card {
+  width: 80px;
+  height: 110px;
+  background: #fff;
+  color: #333;
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 6px;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.card:hover { transform: translateY(-8px); }
+.card-name { font-size: 12px; font-weight: bold; text-align: center; margin-top: 15px; }
+.card-atk { font-size: 14px; color: #e74c3c; font-weight: bold; text-align: right; } */
+
+/* 属性ごとの枠線 */
+/* .card.Fire { border: 3px solid #e74c3c; }
+.card.Water { border: 3px solid #3498db; }
+.card.Wood { border: 3px solid #2ecc71; } */ */ */ */
+
+
+
+body {
+  background-color: #B2FF68;
+  color: #333; /* 背景が明るいので、文字色を読みやすいダークグレーに */
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+  user-select: none;
+}
+
+#battlefield {
+  max-width: 600px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.75); /* 背景になじむ半透明の白 */
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+h1, h2 {
+  margin: 10px 0;
+  text-transform: uppercase;
+  font-size: 20px;
+}
+
+/* 敵サイドの設定：右寄せ・フォントサイズ20px */
+.enemy-side {
+  text-align: right;
+  font-size: 20px;
+  background: rgba(0, 0, 0, 0.05);
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+/* 敵の体力表示：右寄せ・隙間20px・フォントサイズ30px */
+#hp-enemy {
+  display: flex;
+  gap: 20px;
+  justify-content: flex-end; 
+  font-size: 30px;
+  font-weight: bold;
+  color: #d63031;
+  margin: 5px 0;
+}
+
+/* プレイヤーサイドの設定：左寄せ・フォントサイズ20px・隙間20px */
+.player-side {
+  text-align: left;
+  font-size: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: rgba(0, 0, 0, 0.05);
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+/* プレイヤーの体力表示：左寄せ・隙間20px・フォントサイズ30px */
+#hp-player {
+  display: flex;
+  gap: 20px;
+  justify-content: flex-start;
+  font-size: 30px;
+  font-weight: bold;
+  color: #d63031;
+  margin: 5px 0;
+}
+
+/* カードを出す・並べる場所 */
+.zone {
+  min-height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 10px 0;
+}
+
+#player-hand {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-height: 120px;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.03);
+  border-radius: 8px;
+}
+
+/* バトルログ */
+.battle-log {
+  background: #222;
+  padding: 10px;
+  border-radius: 6px;
+  margin: 15px 0;
+  height: 80px;
+  overflow-y: auto;
+  text-align: left;
+  font-size: 14px;
+  color: #2ecc71;
+  border: 1px solid #444;
+}
+
+/* 操作ボタン */
+.controls {
+  margin-top: 15px;
+}
+
+#attack-btn {
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  background: #e67e22;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 4px #d35400;
+}
+
+#attack-btn:hover { background: #f39c12; }
+#attack-btn:disabled { background: #7f8c8d; box-shadow: none; cursor: not-allowed; }
+
+/* カード単体のデザイン */
+.card {
+  width: 100px;
+  height: 140px;
+  background: #333;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 4px;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: transform 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover { transform: translateY(-8px); }
+
+/* カード画像を枠にいっぱいに綺麗に収める設定 */
+.card-image {
+  width: 100%;
+  height: 80%;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+/* 攻撃力の文字を右下に綺麗に配置 */
+.card-atk {
+  font-size: 14px;
+  color: #e74c3c;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: bold;
+  text-align: right;
+  align-self: flex-end;
+}
+
+#defense-area {
+  background: #eee;
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+#defense-hand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+#defense-hand button {
+  padding: 12px 20px;
+  background: #555;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* 属性ごとの枠線 */
+.card.Fire { border: 3px solid #e74c3c; }
+.card.Water { border: 3px solid #3498db; }
+.card.Wood { border: 3px solid #2ecc71; }
+
+.game-message {
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  z-index:1000;
+  width:280px;
+  padding:25px;
+  text-align:center;
+  background:#222;
+  color:#fff;
+  border:3px solid gold;
+  border-radius:15px;
+  font-size:28px;
+  font-weight:bold;
+  box-shadow:0 0 20px rgba(0,0,0,0.6);
+}
+
+.game-message[hidden]{
+  display:none;
+}
+
+.defense-card{
+  cursor:pointer;
+  border:none;
+  background:#333;
+  padding:4px;
+  flex-shrink:0;
+}
+
+.defense-card:hover{
+  transform:translateY(-8px);
+}
+
+.defense-card .card-atk{
+  pointer-events:none;
+}
+
+#skip-turn-btn {
+  padding: 12px 24px;
+  font-size: 10px;
+  font-weight: bold;
+  background: #555;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#skip-turn-btn:hover {
+  background: #777;
+}
+
+#skip-turn-btn[hidden] {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column; 
+  
+  }
+}

@@ -1,0 +1,309 @@
+
+/* =========================
+   基本設定
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 25px;
+  min-height: 100vh;
+
+  background: #111111;
+  color: #eeeeee;
+
+  font-family: Arial, "Meiryo", sans-serif;
+  text-align: center;
+}
+
+/* =========================
+   タイトル
+========================= */
+
+body > h1 {
+  color: #ffffff;
+  font-size: 38px;
+  letter-spacing: 5px;
+  margin: 15px 0 5px;
+}
+
+.subtitle {
+  color: #b8dde8;
+  letter-spacing: 5px;
+  font-size: 13px;
+  margin-bottom: 35px;
+}
+
+/* =========================
+   左右レイアウト
+========================= */
+
+.game-layout {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.game-main {
+  flex: 1;
+  min-width: 0;
+}
+
+/* =========================
+   ゲームエリア
+========================= */
+
+#game {
+  position: relative;
+
+  width: 100%;
+  height: 550px;
+
+  background: #242424;
+  border: 2px solid #555555;
+  border-radius: 12px;
+
+  overflow: hidden;
+
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+}
+
+/* =========================
+   的
+========================= */
+
+#target {
+  position: absolute;
+
+  width: 40px;
+  height: 40px;
+
+  padding: 0;
+  margin: 0;
+
+  border: 3px solid #b8dde8;
+  border-radius: 50%;
+
+  background: #b9ddc8;
+
+  cursor: crosshair;
+
+  box-shadow: 0 0 12px rgba(184, 221, 232, 0.3);
+
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+#target:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 18px rgba(184, 221, 232, 0.6);
+}
+
+/* =========================
+   エイム
+========================= */
+
+#aim {
+  position: fixed;
+
+  width: 20px;
+  height: 20px;
+
+  border: 2px solid #b8dde8;
+  border-radius: 50%;
+
+  pointer-events: none;
+  z-index: 9999;
+
+  transform: translate(-50%, -50%);
+}
+
+/* =========================
+   右側パネル
+========================= */
+
+.game-side {
+  width: 240px;
+  flex-shrink: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.info-card {
+  padding: 18px 10px;
+
+  background: #222222;
+  border: 1px solid #555555;
+  border-radius: 12px;
+
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+}
+
+.info-title {
+  color: #b8dde8;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin: 0 0 10px;
+}
+
+/* =========================
+   タイマー
+========================= */
+
+#timer {
+  color: #b8dde8;
+  font-size: 42px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+/* =========================
+   スコア
+========================= */
+
+#score {
+  color: #ffffff;
+  font-size: 25px;
+  font-weight: bold;
+  margin: 0;
+}
+
+/* =========================
+   命中率
+========================= */
+
+#accuracy {
+  color: #b9ddc8;
+  font-size: 22px;
+  font-weight: bold;
+  margin: 0;
+}
+
+/* =========================
+   ボタン
+========================= */
+
+button {
+  padding: 16px 20px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: #b8dde8;
+  color: #222222;
+
+  font-size: 19px;
+  font-weight: bold;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#startButton {
+  width: 100%;
+  padding: 20px;
+
+  font-size: 22px;
+  letter-spacing: 3px;
+
+  background: #b8dde8;
+}
+
+button:hover {
+  background: #b9ddc8;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(185, 221, 200, 0.2);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =========================
+   結果画面
+========================= */
+
+#resultScreen {
+  width: 600px;
+  max-width: 95%;
+
+  margin: 35px auto;
+  padding: 30px;
+
+  background: #222222;
+  border: 1px solid #555555;
+  border-radius: 15px;
+
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+}
+
+#resultScreen h1 {
+  color: #b8dde8;
+  font-size: 32px;
+  letter-spacing: 4px;
+
+  border-bottom: 1px solid #555555;
+  padding-bottom: 20px;
+}
+
+#resultScreen p {
+  margin: 22px 0;
+
+  color: #eeeeee;
+  font-size: 21px;
+  font-weight: bold;
+}
+
+#finalScore {
+  color: #b9ddc8 !important;
+  font-size: 30px !important;
+}
+
+/* =========================
+   スマホ対応
+========================= */
+
+@media (max-width: 850px) {
+
+  body {
+    padding: 15px;
+  }
+
+  .game-layout {
+    flex-direction: column;
+  }
+
+  .game-main {
+    width: 100%;
+  }
+
+  #game {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .game-side {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  body > h1 {
+    font-size: 28px;
+  }
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>感度設定</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ <input id="speedInput" type="number"
+      min="0.1" max="10" step="0.1" value="1">
+
+  <button onclick="saveandMove()">保存して開始する</button>
+
+    <script>
+    function saveandMove() {
+      // 入力した値を取得
+      const speed = Number(
+        document.getElementById("speedInput").value
+      );
+
+      // 数値が範囲内かチェック
+      if (!Number.isFinite(speed) || speed < 0.1 || speed > 10) {
+        alert("速度は0.1～10で入力してください");
+        return;
+      }
+
+      // ブラウザに保存
+      localStorage.setItem("crosshairSpeed", speed);
+
+      location.href = "game.html";
+    }
+  </script>
+
+</body>
+</html>

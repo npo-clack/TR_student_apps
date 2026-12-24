@@ -1,0 +1,222 @@
+
+/* ページ全体 */
+body {
+    margin: 0;
+    background-color: #fff8ef;
+    font-family: sans-serif;
+    color: #66534a;
+}
+
+/* タイトル部分 */
+header {
+    background: linear-gradient(
+        110deg,
+        #f6d5df,
+        #eebbc9
+    );
+    padding: 45px 20px;
+    text-align: center;
+}
+
+/* タイトル文字 */
+h1 {
+    color: #a65f78;
+    font-size: 40px;
+    letter-spacing: 5px;
+    margin: 0;
+}
+
+/* メイン部分 */
+main {
+    text-align: center;
+    padding: 30px;
+}
+
+/* カード一覧 */
+.container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+/* カード */
+.card {
+    background-color: white;
+    width: 220px;
+    padding: 15px;
+    border-radius: 20px;
+    text-decoration: none;
+    color: #66534a;
+    box-shadow: 0 4px 10px #e8d8d0;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+}
+
+/* カード画像 */
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+/* フッター */
+footer {
+    background-color: #f8deda;
+    padding: 15px;
+    margin-top: 40px;
+}
+
+/* 通常の画像 */
+img {
+    max-width: 100%;
+    border-radius: 15px;
+}
+
+/* 戻るボタン */
+.back-button {
+    display: inline-block;
+    background-color: #f5dcd4;
+    color: #665348;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+}
+
+/* ページタイトル */
+.page-title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* 食事シーン一覧 */
+.food-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+}
+
+/* 1話ごとのカード */
+.food-card {
+    background-color: white;
+    border-radius: 15px;
+    padding: 8px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+    min-width: 0;
+}
+
+/* 話数 */
+.food-card h3 {
+    color: #bd8b79;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+/* 画像3枚横並び */
+.food-images {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+/* 食事写真 */
+.food-images img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    background-color: #fff8f2;
+    border-radius: 10px;
+    display: block;
+}
+
+/* 食べ物の説明 */
+.food-info {
+    padding-top: 15px;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* スマホ対応 */
+@media (max-width: 600px) {
+    .food-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .food-images {
+        gap: 5px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    main {
+        padding: 20px;
+    }
+}
+
+/* =====================
+   ページごとのカラー設定
+===================== */
+
+/* ホーム：ピンク */
+body.home {
+    background-color: #fff8ef;
+    color: #66534a;
+}
+
+.home header {
+    background: linear-gradient(110deg, #f6d5df, #eebbc9);
+}
+
+.home h1 {
+    color: #a65f78;
+}
+
+/* ちいかわ：ピンク */
+body.chiikawa {
+    background-color: #fff0f3;
+    color: #805c62;
+}
+
+.chiikawa header {
+    background: linear-gradient(110deg, #ffcbd5, #f5aebd);
+}
+
+.chiikawa h1 {
+    color: #c66e83;
+}
+
+/* ハチワレ：水色 */
+body.hachiware {
+    background-color: #eef8ff;
+    color: #526d82;
+}
+
+.hachiware header {
+    background: linear-gradient(110deg, #c8eaff, #91cbee);
+}
+
+.hachiware h1 {
+    color: #438bb8;
+}
+
+/* うさぎ：黄色 */
+body.usagi {
+    background-color: #fff9df;
+    color: #78663c;
+}
+
+.usagi header {
+    background: linear-gradient(110deg, #fff0a8, #ffda70);
+}
+
+.usagi h1 {
+    color: #c18c20;
+}

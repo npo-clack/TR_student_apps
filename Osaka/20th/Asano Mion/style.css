@@ -1,0 +1,45 @@
+header {
+    background-color: #A8D5BA;
+}
+.fav_top {
+    background-color: #F5F5F5;
+    padding: 20px;
+    text-align: center;
+}
+
+.fav_top img {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: 10px;
+}
+.fav_about {
+    background-color: #FFFFFF;
+    padding: 20px;
+    text-align: center;
+}
+
+.fav_about h2 {
+    margin-bottom: 20px;
+}
+
+.fav_about p {
+    line-height: 1.8;
+}
+.fav_point {
+    background-color: #F5F5F5;
+    padding: 20px;
+    text-align: center;
+}
+
+.fav_point h2 {
+    margin-bottom: 20px;
+}
+
+.fav_point p {
+    line-height: 1.8;
+}
+
+.fav_point img {
+    max-width: 30%;
+ height: auto; /* 縦横比を保ったまま調整する */
+}

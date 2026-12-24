@@ -1,0 +1,147 @@
+body {
+    font-family: sans-serif;
+    background-color: #f9f9f9;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.container {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+h1 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+h2 {
+    font-size: 15px;
+    margin-bottom: 12px;
+    color: #444;
+}
+
+/* 4つのタブを綺麗に並べるスタイル */
+.menu-tabs {
+    display: flex;
+    gap: 3px;
+    margin-bottom: 20px;
+    background: #eee;
+    padding: 3px;
+    border-radius: 8px;
+}
+
+.tab-btn {
+    flex: 1;
+    background: transparent;
+    color: #666;
+    border: none;
+    padding: 8px 2px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+    width: auto;
+}
+
+.tab-btn.active {
+    background: #fff;
+    color: #333;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.app-section {
+    background: #fafafa;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    text-align: left;
+    display: none;
+}
+
+.app-section.active {
+    display: block;
+}
+
+.sub-card {
+    background: #fff;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #e5e5e5;
+    margin-bottom: 10px;
+}
+
+button {
+    background-color: #333;
+    color: #fff;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    width: 100%;
+}
+
+button:hover {
+    background-color: #444;
+}
+
+.form-group {
+    margin-bottom: 10px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 3px;
+    font-weight: bold;
+    color: #555;
+}
+
+.form-group input,
+.form-group select,
+#subject-select,
+#play-subject-select {
+    width: 100%;
+    padding: 7px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+#quiz-container div {
+    background: #f4f4f9;
+    padding: 8px;
+    margin-bottom: 6px;
+    border-radius: 4px;
+    font-size: 13px;
+    border-left: 3px solid #333;
+}
+
+ul.question-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+ul.question-list li {
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
