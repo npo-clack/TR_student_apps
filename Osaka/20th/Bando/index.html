@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>評定計算App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <p><strong>評定計算App</strong></p>
+    </header>
+    <div id="math_btn">
+        <strong>教科</strong><input name="subject" id="first_box" class="box" placeholder="教科名"><button class="btn" id="first_btn">計算する</button>
+    </div>
+
+    <div class="big_box">
+        <div id="write_point">
+            <h1>点数を入力してください</h1>        
+            <!--<div class="write_box">
+                <p id="times">1</p>
+                <p id="dots">.</p>
+                <input name="num" class="num_box" class="box" placeholder="点数">
+            </div>-->
+        </div>
+        <h2 id="ava_pt">平均点数:n</h2>
+        <h2 id="ava_ti">平均時間:n</h2>
+        <button id="add_btn" class="btn"><strong>add box</strong></button>
+        <button id="OK_btn" class="btn"><strong>OK</strong></button>
+    </div>
+
+    <div class="big_box">
+        <h1>偏差値</h1>
+        <input name="ava" class="box" id="ava_box" placeholder="平均点">
+        <button id="ava_btn" class="btn">計算する</button>
+        <h1 id=HensachiID>あなたの今の偏差値はnです</h1>
+        <p>※計算で出た値であるため，本当にそうとは限らない</p>
+        <p>偏差値 = 50 + 10 ×（得点 − 平均点）÷ 標準偏差(15)</p>
+    </div>
+
+    <div class="big_box">
+        <h1>5段階評価予想</h1>
+        <input name="report" class="box" id="rep_box" placeholder="提出率 %">
+        <input name="attitude" class="box" id="att_box" placeholder="授業態度 %">
+        <button id="fif_btn" class="btn">計算する</button>
+        <p>授業態度は自分の予想になる</p>
+        <h1 id=score>おそらくあなたの評定は n</h1>
+        <p><strong>※各学校によって評定のつけ方が異なるため，値はあくまで目安である</strong></p>
+        <p>5段階評定=(点数+提出率+授業態度)/3</p>
+    </div>
+
+
+    <div class="big_box">
+        <h1>次の目標点数を入力してください</h1>
+        <input name="will" class="box" id="will_box" placeholder="目標点数">
+        <button id="will_btn" class="btn">計算する</button>
+        <h1 id=will_text>次の目標点数までに必要な時間は約n時間です</h1>
+        <p>※計算で出た値であるため，本当にそうとは限らない</p>
+        <p>必要な時間＝目標点数*今までの平均勉強時間/今までの平均点数</p>
+    </div>
+
+    <div class="big_box">
+        <h1 id=all>まとめ</h1>
+        <h2 id="ave">平均点数:n</h2>
+        <h2 id="time">平均勉強時間:n</h2>
+        <h2 id="hensa">偏差値:n</h2>
+        <h2 id="hyotei">評定:n</h2>
+        <h2 id="minus">目標との差:n</h2>
+    </div>
+    <script src="script.js"></script>    
+</body>
+</html>
